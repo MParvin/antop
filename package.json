@@ -1,0 +1,7 @@
+{
+  "name": "htop-android",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "echo 'Android project, nothing to build with npm'"
+  }
+}

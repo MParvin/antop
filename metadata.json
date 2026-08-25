@@ -1,0 +1,6 @@
+{
+  "name": "htop",
+  "description": "A lightweight process and application monitor and killer for Android with standard and root modes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
