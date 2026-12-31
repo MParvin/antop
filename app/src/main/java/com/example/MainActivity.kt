@@ -99,7 +99,7 @@ fun MainScreen() {
     LaunchedEffect(processes) {
         try {
             val intent = Intent("dev.madvin.htop.REFRESH_WIDGET").apply {
-                packageName = context.packageName
+                setPackage(context.packageName)
             }
             context.sendBroadcast(intent)
         } catch (e: Exception) {
@@ -121,7 +121,7 @@ fun MainScreen() {
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.primary,
-                            fontSize = 24sp
+                            fontSize = 24.sp
                         )
                         ModeBadge(isRoot = isRootMode)
                     }
@@ -212,7 +212,7 @@ fun MainScreen() {
     showStopDialogForApp?.let { app ->
         AlertDialog(
             onDismissRequest = { showStopDialogForApp = null },
-            icon = { Icon(Icons.Default.Warning, contentDescription = "Warning", color = MaterialTheme.colorScheme.error) },
+            icon = { Icon(Icons.Default.Warning, contentDescription = "Warning", tint = MaterialTheme.colorScheme.error) },
             title = { Text("Stop Application") },
             text = {
                 Text(
@@ -250,7 +250,7 @@ fun MainScreen() {
     showStandardModeExplainerForApp?.let { app ->
         AlertDialog(
             onDismissRequest = { showStandardModeExplainerForApp = null },
-            icon = { Icon(Icons.Default.Info, contentDescription = "Info", color = MaterialTheme.colorScheme.secondary) },
+            icon = { Icon(Icons.Default.Info, contentDescription = "Info", tint = MaterialTheme.colorScheme.secondary) },
             title = { Text("Standard Mode Limitations") },
             text = {
                 Text(
@@ -303,7 +303,7 @@ fun ModeBadge(isRoot: Boolean) {
             )
             Text(
                 text = if (isRoot) "Root Mode" else "Standard Mode",
-                fontSize = 11sp,
+                fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 color = if (isRoot) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -375,7 +375,7 @@ fun ProcessesScreen(
                     ) {
                         Text(
                             text = "APP" + if (sortColumn == SortColumn.APP) (if (sortAscending) " ▲" else " ▼") else "",
-                            fontSize = 12sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace,
                             color = if (sortColumn == SortColumn.APP) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
@@ -393,7 +393,7 @@ fun ProcessesScreen(
                     ) {
                         Text(
                             text = (if (isRootMode) "MEM" else "STATUS") + if (sortColumn == SortColumn.MEMORY) (if (sortAscending) " ▲" else " ▼") else "",
-                            fontSize = 12sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace,
                             color = if (sortColumn == SortColumn.MEMORY) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant
@@ -411,7 +411,7 @@ fun ProcessesScreen(
                     ) {
                         Text(
                             text = "CPU%" + if (sortColumn == SortColumn.CPU) (if (sortAscending) " ▲" else " ▼") else "",
-                            fontSize = 12sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace,
                             color = if (sortColumn == SortColumn.CPU) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
@@ -425,7 +425,7 @@ fun ProcessesScreen(
                     ) {
                         Text(
                             text = "KILL",
-                            fontSize = 12sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -457,7 +457,7 @@ fun ProcessesScreen(
                         )
                         Text(
                             text = "Try clearing your search query or enabling 'Show system apps' in Settings.",
-                            fontSize = 12sp,
+                            fontSize = 12.sp,
                             textAlign = TextAlign.Center,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                         )
@@ -527,13 +527,13 @@ fun ProcessRow(
                 Text(
                     text = app.appName.ifEmpty { app.packageName },
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 14sp,
+                    fontSize = 14.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = app.packageName,
-                    fontSize = 10sp,
+                    fontSize = 10.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -553,7 +553,7 @@ fun ProcessRow(
                 val mem = app.memorySizeMB ?: 0L
                 Text(
                     text = "$mem MB",
-                    fontSize = 13sp,
+                    fontSize = 13.sp,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.secondary,
@@ -566,7 +566,7 @@ fun ProcessRow(
                 ) {
                     Text(
                         text = if (app.isActiveNotification) "Active" else "Recent",
-                        fontSize = 12sp,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (app.isActiveNotification) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
@@ -591,7 +591,7 @@ fun ProcessRow(
                 val cpu = app.cpuPercent ?: 0.0
                 Text(
                     text = "${String.format("%.1f", cpu)}%",
-                    fontSize = 13sp,
+                    fontSize = 13.sp,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Medium,
                     color = if (cpu > 15.0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
@@ -604,7 +604,7 @@ fun ProcessRow(
                 ) {
                     Text(
                         text = "—",
-                        fontSize = 13sp,
+                        fontSize = 13.sp,
                         fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                     )
@@ -667,14 +667,14 @@ fun OnboardingCard(
 
             Text(
                 text = "Usage Permission Required",
-                fontSize = 18sp,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
 
             Text(
                 text = "htop requires Usage Access to show which applications run on your system in Standard Mode. To track active foreground/background tasks, please grant this permission.",
-                fontSize = 14sp,
+                fontSize = 14.sp,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
             )
@@ -691,14 +691,14 @@ fun OnboardingCard(
 
             Text(
                 text = "Recommended Enhancement",
-                fontSize = 15sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center
             )
 
             Text(
                 text = "An active background app typically has a persistent notification. Granting Notification Listener Access dramatically increases Standard Mode's accuracy.",
-                fontSize = 12sp,
+                fontSize = 12.sp,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
             )
@@ -734,7 +734,7 @@ fun SettingsScreen(
         Text(
             text = "htop Configuration",
             fontWeight = FontWeight.Bold,
-            fontSize = 20sp
+            fontSize = 20.sp
         )
 
         Card(
@@ -748,7 +748,7 @@ fun SettingsScreen(
                 Text(
                     text = "Preferences",
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 16sp,
+                    fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.primary
                 )
 
@@ -761,11 +761,11 @@ fun SettingsScreen(
                         Text(
                             text = "Show System Apps",
                             fontWeight = FontWeight.Medium,
-                            fontSize = 14sp
+                            fontSize = 14.sp
                         )
                         Text(
                             text = "Display system/OS components",
-                            fontSize = 11sp,
+                            fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                         )
                     }
@@ -789,7 +789,7 @@ fun SettingsScreen(
                 Text(
                     text = "System Access & Status",
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 16sp,
+                    fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.primary
                 )
 
@@ -833,11 +833,11 @@ fun SettingsScreen(
                 Text(
                     text = "About htop for Android",
                     fontWeight = FontWeight.Bold,
-                    fontSize = 14sp
+                    fontSize = 14.sp
                 )
                 Text(
                     text = "Inspired by Linux's iconic process monitor, htop brings offline system transparency to Android. Sideloaded build removes app store restriction constraints.\n\nRoot Mode leverages Magisk to display real CPU/RAM metrics and perform true force-stop operations.",
-                    fontSize = 12sp,
+                    fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                 )
             }
@@ -852,7 +852,7 @@ fun StatusRow(title: String, value: Boolean) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = title, fontSize = 14sp, fontWeight = FontWeight.Medium)
+        Text(text = title, fontSize = 14.sp, fontWeight = FontWeight.Medium)
         Row(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -865,7 +865,7 @@ fun StatusRow(title: String, value: Boolean) {
             )
             Text(
                 text = if (value) "Active / Granted" else "Inactive / Denied",
-                fontSize = 12sp,
+                fontSize = 12.sp,
                 color = if (value) NeonGreen else DestructiveRed,
                 fontWeight = FontWeight.SemiBold
             )
